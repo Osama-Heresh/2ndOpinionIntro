@@ -130,7 +130,7 @@ export default function App() {
       <div className="absolute bottom-1/4 left-10 w-[400px] h-[400px] bg-slate-200/40 rounded-full blur-3xl pointer-events-none -z-10 animate-pulse-soft" style={{ animationDelay: '4s' }}></div>
 
       {/* HEADER & NAVIGATION */}
-      <header id="site-header" className="sticky top-0 z-50 w-full transition-all duration-200 glass-panel border-b border-slate-200/50">
+      <header id="site-header" className="fixed top-0 left-0 right-0 z-50 w-full transition-all duration-200 glass-panel border-b border-slate-200/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           
           {/* Logo Brand */}
@@ -217,6 +217,9 @@ export default function App() {
         </div>
       </header>
 
+      {/* Spacer to reserve header height in normal document flow */}
+      <div className="h-20"></div>
+
       {/* Mobile Drawer Navigation */}
       <AnimatePresence>
         {mobileMenuOpen && (
@@ -226,7 +229,7 @@ export default function App() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden glass-panel border-b border-slate-200 w-full overflow-hidden absolute top-20 z-40"
+            className="md:hidden glass-panel border-b border-slate-200 w-full overflow-hidden fixed top-20 left-0 right-0 z-40"
           >
             <div className="px-4 py-6 flex flex-col gap-4">
               <button onClick={() => scrollToSection("challenges")} className="text-left rtl:text-right py-2 text-base font-medium text-slate-700 border-b border-slate-100 pb-1">
@@ -660,6 +663,207 @@ export default function App() {
               </AnimatePresence>
             </div>
 
+          </div>
+
+        </div>
+      </section>
+
+      {/* WHY PATIENTS CHOOSE 2ND OPINION */}
+      <section id="why-choose" className="py-20 bg-slate-50 relative border-y border-slate-200/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-100/50 text-teal-700 text-xs font-bold mb-4 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-teal-500" />
+              <span>{isRtl ? "مقارنة المسارات العلاجية" : "Comparing Healthcare Journeys"}</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+              {t.whyChoose.sectionTitle}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            
+            {/* Left Side: Traditional Process */}
+            <div className="flex flex-col bg-white rounded-3xl p-8 border border-slate-200/60 shadow-xl shadow-slate-900/5 hover:shadow-2xl hover:shadow-slate-900/10 transition-all duration-300 relative overflow-hidden">
+              
+              {/* Traditional red/amber warning accent top indicator */}
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-amber-500"></div>
+              
+              {/* Traditional Header */}
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-full bg-amber-50 flex items-center justify-center border border-amber-100">
+                    <Clock className="w-5.5 h-5.5 text-amber-600" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-extrabold text-slate-900">{t.whyChoose.traditionalTitle}</h3>
+                    <p className="text-[10px] text-amber-600 font-bold uppercase tracking-wider">
+                      {isRtl ? "المسار المعقد والمكلف" : "Inefficient & Time-Consuming"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Steps timeline */}
+              <div className="space-y-6 flex-1">
+                {t.whyChoose.traditionalSteps.map((step, idx) => (
+                  <div key={idx} className="flex items-start gap-4">
+                    <div className="flex flex-col items-center shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-700 font-bold text-sm flex items-center justify-center border border-amber-200 shadow-inner">
+                        {idx + 1}
+                      </div>
+                      {idx < t.whyChoose.traditionalSteps.length - 1 && (
+                        <div className="w-0.5 h-10 bg-amber-100 mt-1"></div>
+                      )}
+                    </div>
+                    <div className="pt-1">
+                      <p className="text-sm text-slate-700 font-medium leading-relaxed">{step}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom Summary */}
+              <div className="mt-8 pt-6 border-t border-slate-100 bg-amber-50/40 rounded-2xl p-4 border border-amber-100/50">
+                <p className="text-xs text-amber-800 font-bold text-center leading-relaxed italic">
+                  {t.whyChoose.traditionalSummary}
+                </p>
+              </div>
+
+            </div>
+
+            {/* Right Side: 2nd Opinion Experience */}
+            <div className="flex flex-col bg-slate-900 text-white rounded-3xl p-8 border border-slate-800 shadow-2xl shadow-slate-900/15 hover:shadow-teal-950/20 transition-all duration-300 relative overflow-hidden">
+              
+              {/* Premium teal/emerald accent top indicator */}
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-500 to-emerald-500"></div>
+              
+              {/* Premium Header */}
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-full bg-teal-500/10 flex items-center justify-center border border-teal-500/20">
+                    <Stethoscope className="w-5.5 h-5.5 text-teal-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-extrabold text-white">{t.whyChoose.platformTitle}</h3>
+                    <p className="text-[10px] text-teal-400 font-bold uppercase tracking-wider">
+                      {isRtl ? "المسار الرقمي السلس" : "Seamless, Fast & Trusted"}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 text-[10px] font-bold">
+                  {isRtl ? "موصى به" : "Recommended"}
+                </span>
+              </div>
+
+              {/* Steps timeline */}
+              <div className="space-y-6 flex-1">
+                {t.whyChoose.platformSteps.map((step, idx) => (
+                  <div key={idx} className="flex items-start gap-4">
+                    <div className="flex flex-col items-center shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-teal-500/20 text-teal-400 font-bold text-sm flex items-center justify-center border border-teal-500/40 shadow-inner">
+                        {idx + 1}
+                      </div>
+                      {idx < t.whyChoose.platformSteps.length - 1 && (
+                        <div className="w-0.5 h-10 bg-slate-800 mt-1"></div>
+                      )}
+                    </div>
+                    <div className="pt-1">
+                      <p className="text-sm text-slate-200 font-semibold leading-relaxed">{step}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom Summary */}
+              <div className="mt-8 pt-6 border-t border-slate-800 bg-teal-500/10 rounded-2xl p-4 border border-teal-500/20">
+                <p className="text-xs text-teal-300 font-extrabold text-center leading-relaxed">
+                  {t.whyChoose.platformSummary}
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* Informational Callout Box */}
+          <div className="mt-12 p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left rtl:sm:text-right">
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center shrink-0">
+              <Stethoscope className="w-6 h-6 text-slate-700" />
+            </div>
+            <div>
+              <h4 className="text-sm font-extrabold text-slate-900 mb-1">{t.whyChoose.calloutTitle}</h4>
+              <p className="text-xs text-slate-600 leading-relaxed font-medium">{t.whyChoose.calloutDesc}</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* BENEFITS FOR PATIENTS SECTION */}
+      <section id="patient-benefits" className="py-20 bg-white relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-100/50 text-emerald-700 text-xs font-bold mb-4 shadow-sm">
+              <Award className="w-3.5 h-3.5 text-emerald-500" />
+              <span>{isRtl ? "مزايا وفوائد حصرية" : "Exclusive Platform Advantages"}</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-4">
+              {t.patientBenefits.sectionTitle}
+            </h2>
+          </div>
+
+          {/* Grid of 6 Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {t.patientBenefits.cards.map((card, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                className="bg-slate-50 border border-slate-200/60 rounded-3xl p-6 sm:p-8 hover:bg-white hover:border-teal-500/30 hover:shadow-xl hover:shadow-teal-950/5 transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  {/* Icon Container */}
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/60 flex items-center justify-center mb-6 group-hover:bg-teal-500 group-hover:border-teal-500 transition-colors duration-300">
+                    {idx === 0 && <Globe className="w-6 h-6 text-slate-700 group-hover:text-white transition-colors" />}
+                    {idx === 1 && <Clock className="w-6 h-6 text-slate-700 group-hover:text-white transition-colors" />}
+                    {idx === 2 && <Wallet className="w-6 h-6 text-slate-700 group-hover:text-white transition-colors" />}
+                    {idx === 3 && <Heart className="w-6 h-6 text-slate-700 group-hover:text-white transition-colors" />}
+                    {idx === 4 && <Award className="w-6 h-6 text-slate-700 group-hover:text-white transition-colors" />}
+                    {idx === 5 && <Lock className="w-6 h-6 text-slate-700 group-hover:text-white transition-colors" />}
+                  </div>
+                  
+                  {/* Text Content */}
+                  <h3 className="text-lg font-extrabold text-slate-900 mb-3 group-hover:text-teal-600 transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                    {card.desc}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Highlighted Quote */}
+          <div className="mt-16 relative rounded-3xl p-8 sm:p-12 overflow-hidden bg-slate-900 text-white shadow-xl flex flex-col items-center justify-center text-center">
+            {/* Decorative background gradients */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <span className="text-4xl text-teal-400 font-serif leading-none mb-4">“</span>
+            <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold max-w-4xl leading-relaxed mb-6">
+              {t.patientBenefits.quoteTitle}
+            </h3>
+            <p className="text-sm text-teal-400 font-semibold uppercase tracking-wider">
+              {t.patientBenefits.quoteDesc}
+            </p>
           </div>
 
         </div>

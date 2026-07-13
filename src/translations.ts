@@ -104,6 +104,26 @@ export interface TranslationSet {
       desc: string;
     }[];
   };
+  whyChoose: {
+    sectionTitle: string;
+    traditionalTitle: string;
+    traditionalSteps: string[];
+    traditionalSummary: string;
+    platformTitle: string;
+    platformSteps: string[];
+    platformSummary: string;
+    calloutTitle: string;
+    calloutDesc: string;
+  };
+  patientBenefits: {
+    sectionTitle: string;
+    cards: {
+      title: string;
+      desc: string;
+    }[];
+    quoteTitle: string;
+    quoteDesc: string;
+  };
   cta: {
     title: string;
     subtitle: string;
@@ -413,6 +433,61 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
           desc: "Direct integration with major Electronic Health Record (EHR) databases for instant clinical history fetching.",
         },
       ],
+    },
+    whyChoose: {
+      sectionTitle: "Why Patients Choose 2nd Opinion",
+      traditionalTitle: "Traditional Process",
+      traditionalSteps: [
+        "Search for a famous specialist",
+        "Wait days or weeks for an appointment",
+        "Travel to the clinic",
+        "Pay consultation fees",
+        "Perform additional laboratory tests or imaging",
+        "Return to the clinic for another consultation"
+      ],
+      traditionalSummary: "More transportation... More waiting... More time away from work... More expenses...",
+      platformTitle: "2nd Opinion Experience",
+      platformSteps: [
+        "Upload your medical reports securely",
+        "Choose your preferred specialist or allow the platform to recommend one",
+        "Receive expert medical review remotely",
+        "Answer follow-up questions through the platform if needed",
+        "Receive your written second opinion online"
+      ],
+      platformSummary: "Save time... Reduce travel... Access qualified specialists from anywhere... Stay informed before making important healthcare decisions...",
+      calloutTitle: "Your treating physician remains an important part of your healthcare journey.",
+      calloutDesc: "2nd Opinion is designed to provide an additional professional medical opinion that can help patients make informed decisions together with their healthcare providers."
+    },
+    patientBenefits: {
+      sectionTitle: "Benefits for Patients",
+      cards: [
+        {
+          title: "Expert Access",
+          desc: "Access qualified specialists regardless of geographical location."
+        },
+        {
+          title: "Save Time",
+          desc: "Avoid unnecessary travel and reduce the number of clinic visits whenever a remote review is appropriate."
+        },
+        {
+          title: "Reduce Expenses",
+          desc: "Lower transportation and related costs compared with multiple clinic visits."
+        },
+        {
+          title: "Convenience",
+          desc: "Upload reports and communicate securely from your home."
+        },
+        {
+          title: "More Confidence",
+          desc: "Receive an additional specialist opinion before making important medical decisions."
+        },
+        {
+          title: "Secure Medical Records",
+          desc: "All reports remain encrypted and accessible through your secure patient portal."
+        }
+      ],
+      quoteTitle: "Better access to medical expertise should not require multiple visits, unnecessary travel, or long waiting periods.",
+      quoteDesc: "2nd Opinion brings trusted medical expertise closer to every patient."
     },
     cta: {
       title: "Ready to experience trusted medical expertise?",
@@ -743,6 +818,61 @@ export const translations: Record<"en" | "ar", TranslationSet> = {
           desc: "الربط المباشر مع أنظمة السجلات الصحية الإلكترونية (EHR) الكبرى للمستشفيات لاستدعاء التاريخ المرضي فوراً وبأمان.",
         },
       ],
+    },
+    whyChoose: {
+      sectionTitle: "لماذا يختار المرضى منصة الرأي الطبي الثاني؟",
+      traditionalTitle: "المسار التقليدي",
+      traditionalSteps: [
+        "البحث عن طبيب أخصائي معروف",
+        "انتظار أيام أو أسابيع للحصول على موعد",
+        "السفر والتنقل للوصول إلى العيادة",
+        "دفع رسوم الكشف الطبي المرتفعة",
+        "إجراء فحوصات مخبرية أو صور أشعة إضافية",
+        "العودة مجدداً إلى العيادة للاستشارة الثانية"
+      ],
+      traditionalSummary: "المزيد من التنقل والسفر... المزيد من الانتظار... المزيد من الغياب عن العمل... المزيد من التكاليف والمصاريف...",
+      platformTitle: "تجربة الرأي الطبي الثاني",
+      platformSteps: [
+        "رفع تقاريرك الطبية الحالية بأمان تام",
+        "اختيار طبيبك المفضل أو ترك المنصة لترشيح الأخصائي الأنسب",
+        "الحصول على مراجعة طبية دقيقة وشاملة عن بُعد",
+        "الإجابة على أي أسئلة توضيحية إضافية عبر المنصة إن لزم الأمر",
+        "استلام رأيك الطبي الثاني مكتوباً ومفصلاً عبر الإنترنت"
+      ],
+      platformSummary: "توفير الوقت والجهد... تقليل الحاجة للسفر... الوصول لكبار الأخصائيين من أي مكان... اتخاذ قرارات صحية مدروسة وواثقة...",
+      calloutTitle: "يبقى الطبيب المعالج جزءًا أساسيًا من رحلة العلاج.",
+      calloutDesc: "تم تصميم منصة الرأي الطبي الثاني لتوفير رأي طبي إضافي من متخصصين مؤهلين يساعد المرضى على اتخاذ قرارات صحية أكثر اطلاعًا بالتعاون مع أطبائهم المعالجين."
+    },
+    patientBenefits: {
+      sectionTitle: "مزايا المنصة للمرضى",
+      cards: [
+        {
+          title: "الوصول إلى أطباء متخصصين",
+          desc: "الوصول إلى أطباء متخصصين ومؤهلين من مختلف المناطق الجغرافية دون عناء السفر."
+        },
+        {
+          title: "توفير الوقت والجهد",
+          desc: "تجنب السفر غير الضروري وتقليل عدد زيارات العيادات في الحالات التي تناسبها المراجعة عن بُعد."
+        },
+        {
+          title: "تقليل التكاليف والمصاريف",
+          desc: "خفض تكاليف التنقل والمصاريف الأخرى المرتبطة بزيارات العيادات المتكررة والبعيدة."
+        },
+        {
+          title: "أقصى درجات الراحة",
+          desc: "إمكانية رفع التقارير الطبية والمستندات والتواصل بأمان وخصوصية تامة من منزلك."
+        },
+        {
+          title: "مزيد من الاطمئنان والثقة",
+          desc: "الحصول على رأي طبي إضافي من استشاريين متميزين قبل اتخاذ أي قرارات علاجية هامة."
+        },
+        {
+          title: "سجلات طبية آمنة ومحمية",
+          desc: "جميع تقاريرك وحالاتك محفوظة بشكل آمن ومشفّر، ومتاحة لك دائماً عبر بوابتك الخاصة المخصصة للمرضى."
+        }
+      ],
+      quoteTitle: "الوصول إلى الخبرة الطبية يجب ألا يتطلب زيارات متعددة أو تنقلاً متكرراً أو فترات انتظار طويلة.",
+      quoteDesc: "منصة الرأي الطبي الثاني تقرّب الخبرة الطبية الموثوقة من كل مريض."
     },
     cta: {
       title: "هل أنت مستعد لتجربة الخبرة الطبية الموثوقة؟",
