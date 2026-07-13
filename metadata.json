@@ -1,0 +1,6 @@
+{
+  "name": "2nd Opinion",
+  "description": "Bilingual Medical Second Opinion Platform - Empowering Patients, Supporting Doctors, and Strengthening Healthcare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
